@@ -6,31 +6,32 @@ package frc.robot;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
+import frc.robot.subsystems.ExampleSubsystem;
 
-/**
- * This class is where the bulk of the robot should be declared. Since Command-based is a
- * "declarative" paradigm, very little robot logic should actually be handled in the {@link Robot}
- * periodic methods (other than the scheduler calls). Instead, the structure of the robot (including
- * subsystems, commands, and trigger mappings) should be declared here.
- */
 public class RobotContainer {
 
-  	/** The container for the robot. Contains subsystems, OI devices, and commands. */
+	/* Here, above the RobotContainer constructor, we will define subsystems, controllers, etc. */
+	private final ExampleSubsystem example = new ExampleSubsystem();
+
+	/* Here define a 'CommandXboxController' object so we can use it to run motors and such. */
+	private final CommandXboxController controller = new CommandXboxController(0);
+
 	public RobotContainer() {
 		configureBindings();
 	}
 
-	/**
-	 * Use this method to define your trigger->command mappings. Triggers can be created via the
-	 * {@link Trigger#Trigger(java.util.function.BooleanSupplier)} constructor with an arbitrary
-	 * predicate, or via the named factories in {@link
-	 * edu.wpi.first.wpilibj2.command.button.CommandGenericHID}'s subclasses for {@link
-	 * CommandXboxController Xbox}/{@link edu.wpi.first.wpilibj2.command.button.CommandPS4Controller
-	 * PS4} controllers or {@link edu.wpi.first.wpilibj2.command.button.CommandJoystick Flight
-	 * joysticks}.
-	 */
-	private void configureBindings() {}
+	/* We use this method to set our controller bindings */
+	private void configureBindings() {
+		/* Here is the binding for rotating our motor. controller.y() retrieves the 
+		 * trigger button 'y' on the xbox controller. It's basically a method that 
+		 * returns a boolean of if the button is being pressed. The .whileTrue()
+		 * part tells the robot what to do while the trigger is true. In this case, 
+		 * we put 'example.rotate(0.5)' to tell the robot what to do. It will take 
+		 * the method we previously made in ExampleSubystems and use it at a speed 
+		 * of 0.5, so, 50% throttle forwards.
+		 */
+		controller.y().whileTrue(example.rotate(0.5));
+	}
 
 	/**
 	 * Use this to pass the autonomous command to the main {@link Robot} class.
