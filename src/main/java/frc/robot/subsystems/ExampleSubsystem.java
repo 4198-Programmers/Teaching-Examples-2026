@@ -57,7 +57,7 @@ public class ExampleSubsystem extends SubsystemBase {
              * can see the required parameters 
              */
 
-            /* Here is the first parameter: the run. This is what you want the the 
+            /* Here is the first parameter: the run. This is what you want the 
              * command to do when running. We use '() -> {...}' (a lambda expression) 
              * to make the parameter a runnable.
              */
@@ -69,7 +69,7 @@ public class ExampleSubsystem extends SubsystemBase {
              * lambda expression. You can only use the method reference operator on 
              * a method that has no parameters. For example: 
              * motorController.stopMotor() has no parameters so we can remove the 
-             * parenthesis and replace the '.' with '::' 
+             * parenthesis and replace the '.' with '::' to make it a runnable.
              */
             motorController::stopMotor
         );
