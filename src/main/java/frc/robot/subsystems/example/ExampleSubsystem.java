@@ -1,5 +1,5 @@
 /* Always put a subsystem in the 'subsystems' folder */
-package frc.robot.subsystems;
+package frc.robot.subsystems.example;
 
 /* Make sure you add the REVLib dependency before making a motor move. */
 import com.revrobotics.spark.SparkMax;

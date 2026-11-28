@@ -1,4 +1,4 @@
-package frc.robot.subsystems;
+package frc.robot.subsystems.example;
 
 public class ExampleConstants {
     /* Here is a way of setting up a constant. Always start with public static final... */
