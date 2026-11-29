@@ -6,6 +6,7 @@ package frc.robot;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.subsystems.example.ExampleConstants;
 import frc.robot.subsystems.example.ExampleSubsystem;
 
 public class RobotContainer {
@@ -19,7 +20,9 @@ public class RobotContainer {
 	}
 
 	private void configureBindings() {
-		controller.a().whileTrue(example.rotate());
+		/* 'a' spins the motor forward and 'b' spins it in reverse, but only while held */
+		controller.a().whileTrue(example.rotate(ExampleConstants.ROTATE_SPEED));
+		controller.b().whileTrue(example.rotate(-ExampleConstants.ROTATE_SPEED));
 	}
 
 	/**
